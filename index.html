@@ -3,205 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4f0e7">
 <meta name="robots" content="noindex, nofollow">
-<title>Aivi · Field Book (prototype)</title>
-<meta name="description" content="A field book of paintings, studies and possibilities. Prototype, local only. Site name is a placeholder.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M22 5 A 12 12 0 1 0 27 22 A 9.5 9.5 0 1 1 22 5 Z' fill='none' stroke='%232b2a27' stroke-width='1.6'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f6f3ed">
+<title>Aivi · Watercolor</title>
+<meta name="description" content="Paintings by Aivi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='24' text-anchor='middle' fill='%23262421'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/cormorant.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/journal.css">
+<link rel="preload" href="img/books-hydrangea.jpg" as="image">
+<link rel="stylesheet" href="css/site.css">
 </head>
-<body class="is-loading">
+<body>
+<!-- Preview build. Notes for Noah live in NOTES.md (not linked). -->
+<a class="skip" href="#main">Skip to content</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <!-- pressed leaf, drawn as a fine line; only ever shown as a faint watermark -->
-    <symbol id="leaf" viewBox="0 0 60 120">
-      <path d="M30 4 C 8 30, 5 80, 30 116 C 55 80, 52 30, 30 4 Z" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
-      <path d="M30 8 L30 117" fill="none" stroke="currentColor" stroke-width=".8"/>
-      <path d="M30 34 L15 24 M30 34 L45 24 M30 54 L12 42 M30 54 L48 42 M30 76 L14 62 M30 76 L46 62 M30 96 L19 84 M30 96 L41 84" fill="none" stroke="currentColor" stroke-width=".6"/>
-    </symbol>
-  </defs>
-</svg>
-
-<a class="skip" href="#book">Skip to the field book</a>
-
-<header class="masthead">
-  <a class="wordmark" href="#cover" data-tab="cover" aria-label="Aivi, Field Book, home">Aivi <span>Field Book</span></a>
-  <nav class="index" aria-label="Field book sections">
-    <a href="#about" data-tab="about">About</a>
-    <a href="#gallery" data-tab="gallery">Gallery</a>
-    <a href="#possibilities" data-tab="possibilities">Possibilities</a>
-    <a href="#wish" data-tab="wish">Leave a wish</a>
+<header class="top">
+  <a class="name" href="#work" data-nav="work">Aivi</a>
+  <nav aria-label="Site">
+    <a href="#work" data-nav="work">Work</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="#possibilities" data-nav="possibilities">Possibilities</a>
   </nav>
-  <button class="moon" type="button" aria-label="Switch between day and dusk" title="day / dusk">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M26 6 A 15 15 0 1 0 34 28 A 12 12 0 1 1 26 6 Z"/></svg>
-  </button>
 </header>
 
-<main id="book" class="book" tabindex="-1">
+<main id="main" tabindex="-1">
 
-  <!-- ============ COVER ============ -->
-  <section class="view view-cover" id="view-cover" data-view="cover" aria-labelledby="cover-title">
-    <svg class="watermark wm-cover" aria-hidden="true"><use href="#leaf"/></svg>
-    <div class="cover-grid">
-      <div class="cover-text">
-        <p class="label">A field book of paintings, studies and possibilities</p>
-        <h1 id="cover-title" class="cover-title">Aivi</h1>
-        <svg class="pencil doodle cover-pencil" viewBox="0 0 600 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 8 C 90 4, 180 11, 290 7 S 480 5, 599 8"/></svg>
-        <p class="cover-sub">Watercolor, gouache, oil pastel and pencil. Kept slowly, at the pace of whatever is inspiring her.</p>
-        <p class="cover-links"><a class="textlink" href="#gallery">Enter the gallery</a><a class="textlink" href="#about">About</a></p>
-        <p class="cover-foot">Prototype. The site name is a placeholder.</p>
-      </div>
-      <figure class="plate cover-plate">
-        <div class="mat"><img src="img/books-hydrangea.jpg" alt="Watercolor still life of a pink and cream hydrangea with one leaf, resting on a red book stacked on a green book, on a blue-grey draped cloth." width="1320" height="1394" decoding="async"></div>
-        <figcaption><span class="no">Plate 01</span> Hydrangea on two books, watercolor <em>(medium to confirm)</em></figcaption>
+  <section class="view" data-view="work" aria-label="Work">
+    <div class="hero">
+      <figure class="sheet hero-sheet tilt-l">
+        <button class="open" type="button" data-i="0" aria-label="View Hydrangea on two books">
+          <img src="img/books-hydrangea.jpg" width="1320" height="1394" alt="Watercolor of a pink and cream hydrangea resting on a red book stacked on a green book, over a blue-grey draped cloth." fetchpriority="high">
+        </button>
       </figure>
-    </div>
-  </section>
-
-  <!-- ============ ABOUT ============ -->
-  <section class="view view-about" id="view-about" data-view="about" aria-labelledby="about-title" hidden>
-    <svg class="watermark wm-a" aria-hidden="true"><use href="#leaf"/></svg>
-    <div class="page-grid about-grid">
-      <article class="col-text">
-        <p class="label">About</p>
-        <h2 id="about-title" class="page-title">In her own words</h2>
-        <p class="epigraph">Hello there! I'm Aivi! I love to paint!</p>
-
-        <blockquote class="her-words">
-          <p>Portrait practice. I always procrastinate working on painting portraits because quite frankly, they scare me. But every time I paint one I really enjoy the process.</p>
-        </blockquote>
-        <blockquote class="her-words">
-          <p>Mini paintings are always a lot of fun because for me at least it takes the pressure off a little bit.</p>
-        </blockquote>
-        <blockquote class="her-words">
-          <p>Here is one that I painted after I dropped off the earth. Is this painting glitching? <span class="emo" aria-hidden="true">👀</span></p>
-        </blockquote>
-        <blockquote class="her-words">
-          <p>This is an older one, thought I'd finally post it. What do you think? <span class="emo" aria-hidden="true">😄</span></p>
-        </blockquote>
-        <p class="source">Her captions, from <a href="https://www.instagram.com/art.by.aivi/" target="_blank" rel="noopener">@art.by.aivi</a>.</p>
-      </article>
-
-      <article class="col-aside">
-        <figure class="plate">
-          <div class="mat"><img src="img/aivi-lettering.jpg" alt="Her name, Aivi, in pink lettering across a deep blue night sky with small stars and a ringed planet." width="564" height="426" decoding="async" loading="lazy"></div>
-          <figcaption><span class="no">Plate 14</span> Her name, in lettering <em>(medium to confirm)</em></figcaption>
-        </figure>
-        <div class="bio">
-          <p class="label">From her other account</p>
-          <p class="bio-lines">In bloom, always growing <span class="emo" aria-hidden="true">🌿</span><br>Whispering leaves, gentle skies <span class="emo" aria-hidden="true">🌙</span><br>A garden soul in a concrete world <span class="emo" aria-hidden="true">🦋</span><br>An evergreen heart <span class="emo" aria-hidden="true">🌱</span></p>
-          <p class="source">Her profile text, from her other account. Quoted as written; to confirm she is happy to have it here.</p>
-        </div>
-        <p class="aside">Note, not her words: she paints in watercolor (Daniel Smith paints and watercolor sticks), gouache, oil pastel and pencil, and keeps an art journal.</p>
-        <p class="turn"><a class="textlink" href="#gallery">On to the gallery</a></p>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ GALLERY CONTENTS ============ -->
-  <section class="view view-gallery" id="view-gallery" data-view="gallery" aria-labelledby="gallery-title" hidden>
-    <svg class="watermark wm-b" aria-hidden="true"><use href="#leaf"/></svg>
-    <div class="gallery-head">
-      <div>
-        <p class="label">Contents</p>
-        <h2 id="gallery-title" class="page-title">Gallery</h2>
+      <div class="hello">
+        <h1>Aivi</h1>
+        <p>Hello there! I'm Aivi! I love to paint!</p>
       </div>
-      <p class="head-note"><strong>Sixteen plates.</strong> Plate 01 is a photograph of a finished painting. Six others are frames taken from near the end of her public process reels, where the work is in focus. The rest are still small crops from her Instagram grid, to be swapped for Aivi's originals. Titles and mediums are my read of her posts; the notes will be hers.</p>
     </div>
-    <ol class="contents" id="contents"></ol>
-    <p class="head-note foot-note">Plates 14 to 16 are lettering and two process stills from her reels, so they sit a little apart from the finished paintings.</p>
+    <ol class="works" id="works"></ol>
   </section>
 
-  <!-- ============ GALLERY PLATE (rendered by js) ============ -->
-  <section class="view view-piece" id="view-piece" data-view="piece" aria-labelledby="piece-title" hidden>
-    <svg class="watermark wm-c" aria-hidden="true"><use href="#leaf"/></svg>
-    <div class="piece-grid" id="piece-spread"></div>
-  </section>
-
-  <!-- ============ POSSIBILITIES ============ -->
-  <section class="view view-poss" id="view-possibilities" data-view="possibilities" aria-labelledby="poss-title" hidden>
-    <svg class="watermark wm-d" aria-hidden="true"><use href="#leaf"/></svg>
-    <div class="page-grid poss-grid">
-      <article class="col-text">
-        <p class="label">Art missions</p>
-        <h2 id="poss-title" class="page-title">Possibilities</h2>
-        <p class="epigraph">A wish is a seed. Some sprout, some rest, and that's all fine.</p>
-        <p>If something would make you smile to see it painted, you can leave it here. Aivi reads them when she feels like it, and paints what inspires her. There are no deadlines, no prices, and no promises. You might never hear back, and nothing is owed.</p>
-        <p>When she picks one up, you'll see it move through four stages in the margin.</p>
-        <ol class="stage-key" aria-label="The four stages">
-          <li><i>i</i><b>Planted</b><span>resting, no rush</span></li>
-          <li><i>ii</i><b>Sketching</b><span>pencil lines in the margin</span></li>
-          <li><i>iii</i><b>Painting</b><span>washes going down</span></li>
-          <li><i>iv</i><b>Bloomed</b><span>finished, and in the field book</span></li>
-        </ol>
-        <p class="turn"><a class="textlink" href="#wish">Leave a wish</a></p>
-      </article>
-
-      <article class="col-board">
-        <h3 class="label">Missions in the margins</h3>
-        <p class="placeholder-note"><strong>Sample entries.</strong> These four are made up to show how the board will feel. No real requests, names or contact details appear here.</p>
-        <ul class="margin-board" id="board"></ul>
-      </article>
+  <section class="view" data-view="about" aria-labelledby="about-h" hidden>
+    <div class="about">
+      <figure class="sheet desk-sheet tilt-r">
+        <img src="img/desk.jpg" width="716" height="762" loading="lazy" alt="Aivi's hand painting the frog watercolor, the sheet taped to a wooden desk.">
+      </figure>
+      <div class="about-text">
+        <h1 id="about-h">Hello there! I'm Aivi! I love to paint!</h1>
+        <p class="links"><a href="https://www.instagram.com/art.by.aivi/" target="_blank" rel="noopener">Instagram</a><a href="#possibilities">Possibilities</a></p>
+      </div>
     </div>
   </section>
 
-  <!-- ============ WISH FORM (non-working mock) ============ -->
-  <section class="view view-wish" id="view-wish" data-view="wish" aria-labelledby="wish-title" hidden>
-    <svg class="watermark wm-e" aria-hidden="true"><use href="#leaf"/></svg>
-    <div class="page-grid wish-grid">
-      <article class="col-text">
-        <p class="label">Plant a possibility</p>
-        <h2 id="wish-title" class="page-title">Leave a wish</h2>
-        <p class="epigraph">Tell Aivi what you'd love to see. Small or strange is welcome.</p>
-        <p>There are no deadlines here. Aivi paints what inspires her, when something sparks. She may take up your idea soon, much later, or never, and she may not reply. A wish is a gift, not an order.</p>
-        <p>Your contact details go only to Aivi. They are never shown on the board or anywhere on this site. Once this is connected, requests will reach her at art.by.aivi@agentmail.to.</p>
-        <div class="not-connected" role="note">
-          <p><b>This form isn't connected yet.</b> It's a mock for the prototype. Nothing you type is sent, saved or stored.</p>
+  <section class="view" data-view="possibilities" aria-labelledby="poss-h" hidden>
+    <div class="poss">
+      <h1 id="poss-h">Possibilities</h1>
+      <p class="lead">Something you'd love to see painted? Leave it here, with no deadline. Just a possibility.</p>
+      <p class="empty">Nothing growing here yet.</p>
+
+      <div class="wish" id="wish" role="group" aria-labelledby="wish-h">
+        <h2 id="wish-h">Leave a wish</h2>
+        <label for="f-idea">Your idea</label>
+        <textarea id="f-idea" rows="3"></textarea>
+        <div class="row">
+          <div><label for="f-name">First name</label><input id="f-name" type="text" autocomplete="off"></div>
+          <div><label for="f-contact">Email</label><input id="f-contact" type="text" autocomplete="off"></div>
         </div>
-      </article>
-
-      <article class="col-form">
-        <div class="lined-form" id="wish-form" role="group" aria-labelledby="wish-title">
-          <div class="field">
-            <label for="f-idea">The idea</label>
-            <textarea id="f-idea" rows="3" placeholder="What would you love to see painted?"></textarea>
-          </div>
-          <div class="field">
-            <label for="f-why">Why it matters to you</label>
-            <textarea id="f-why" rows="3" placeholder="A memory, a feeling, a reason. A sentence is plenty."></textarea>
-          </div>
-          <div class="field">
-            <label for="f-hunch">A size or medium hunch <small>(optional)</small></label>
-            <input id="f-hunch" type="text" placeholder="a small watercolor, something larger, up to her">
-          </div>
-          <div class="field two">
-            <div>
-              <label for="f-name">Your first name</label>
-              <input id="f-name" type="text" autocomplete="off" placeholder="first name only">
-            </div>
-            <div>
-              <label for="f-contact">How Aivi can reach you</label>
-              <input id="f-contact" type="text" autocomplete="off" placeholder="email or another way">
-              <small class="private">private, only Aivi sees this</small>
-            </div>
-          </div>
-          <div class="actions">
-            <button type="button" class="send-btn" id="plant-btn">Leave this wish</button>
-            <p class="mock-msg" id="mock-msg" role="status" aria-live="polite"></p>
-          </div>
-        </div>
-      </article>
+        <button type="button" class="send" id="send">Leave a wish</button>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </div>
+      <!-- Mock only: there is no <form>, nothing is read, sent or stored. Once wired, wishes go to art.by.aivi@agentmail.to and contact details stay private. -->
     </div>
   </section>
 
-  <footer class="colophon">
-    <svg class="pencil doodle foot-pencil" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 4 C 150 2, 300 6, 599 4"/></svg>
-    <p>Prototype, local only. Paintings are low-resolution placeholders from <a href="https://www.instagram.com/art.by.aivi/" target="_blank" rel="noopener">@art.by.aivi</a>. Site name is a placeholder.</p>
-  </footer>
 </main>
 
-<script src="js/journal.js"></script>
+<footer class="foot">
+  <span>© Aivi</span>
+  <a href="https://www.instagram.com/art.by.aivi/" target="_blank" rel="noopener">@art.by.aivi</a>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-label="Painting">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <button class="nav prev" type="button" aria-label="Previous painting">‹</button>
+  <figure><img id="v-img" alt=""><figcaption id="v-cap"></figcaption></figure>
+  <button class="nav next" type="button" aria-label="Next painting">›</button>
+</dialog>
+
+<script src="js/site.js"></script>
 </body>
 </html>

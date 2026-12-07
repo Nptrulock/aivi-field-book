@@ -148,3 +148,7 @@ p{margin:0 0 1em}
 .add-own input{flex:1;font:inherit;font-size:20px;font-style:italic;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.35em 0}
 .add-own input:focus{outline:0;border-color:var(--ink);font-style:normal}
 .add-own input::placeholder{color:var(--soft);opacity:.8}
+
+.cloud-sub{font-weight:400;font-size:22px;margin:2em 0 .5em;letter-spacing:0}
+.tag-cloud.public.small{gap:6px 14px}
+.tag-cloud.ro.place .tag.on{border-bottom-style:dotted}

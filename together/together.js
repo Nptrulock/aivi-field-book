@@ -20,41 +20,57 @@
     { t: 'soft-light', n: 7 },
     { t: "grandma's-kitchen", n: 4 }
   ];
+  var PLACES = [
+    { t: 'living-room', n: 17 },
+    { t: 'gift', n: 15 },
+    { t: 'bedroom', n: 13 },
+    { t: 'office', n: 11 },
+    { t: 'kitchen', n: 10 },
+    { t: 'journal-page', n: 9 },
+    { t: 'reading-nook', n: 8 },
+    { t: 'wedding-gift', n: 7 },
+    { t: 'studio-wall', n: 6 },
+    { t: 'dance-studio', n: 5 },
+    { t: 'above-the-piano', n: 4 },
+    { t: 'nursery', n: 3 }
+  ];
   function normTag(s) {
     s = String(s || '').toLowerCase().trim().replace(/^#+/, '');
     s = s.replace(/\s+/g, '-').replace(/[^a-z0-9'-]+/g, '');
     return s.replace(/-+/g, '-').replace(/^-|-$/g, '');
   }
-  function sizeFor(n, min, max) {
-    var lo = TAGS[TAGS.length - 1].n, hi = TAGS[0].n, t = hi === lo ? 1 : (n - lo) / (hi - lo);
+  function sizeFor(list, n, min, max) {
+    var nums = list.map(function (x) { return x.n; });
+    var lo = Math.min.apply(null, nums), hi = Math.max.apply(null, nums);
+    var t = hi === lo ? 1 : (n - lo) / (hi - lo);
     return (min + (max - min) * t).toFixed(1) + 'px';
   }
-  function renderPublicCloud(el) {
+  function renderPublicCloud(el, list, min, max) {
     if (!el) return;
-    var list = TAGS.slice().sort(function (a, b) { return b.n - a.n; });
-    el.innerHTML = list.map(function (x) {
-      return '<span class="tag" style="font-size:' + sizeFor(x.n, 18, 36) + '">#' + esc(x.t) + '</span>';
+    var rows = list.slice().sort(function (a, b) { return b.n - a.n; });
+    el.innerHTML = rows.map(function (x) {
+      return '<span class="tag" style="font-size:' + sizeFor(list, x.n, min, max) + '">#' + esc(x.t) + '</span>';
     }).join('');
   }
-  renderPublicCloud($('#wish-cloud'));
-
-  /* wish-screen tag picker */
-  var cloud = $('#tag-cloud'), chosenEl = $('#chosen'), tagIn = $('#tag-in'), tagAdd = $('#tag-add');
-  if (cloud) {
-    var picked = { lakeside: 1, moonlight: 1, nostalgic: 1 };
-    function hash(t) { return '#' + t; }
+  function bindPicker(opts) {
+    var cloud = opts.cloud, chosenEl = opts.chosen, input = opts.input, add = opts.add, list = opts.tags;
+    if (!cloud) return;
+    var picked = {};
+    (opts.picked || []).forEach(function (t) { picked[t] = 1; });
     function draw() {
-      var pop = TAGS.slice().sort(function (a, b) { return b.n - a.n; });
+      var pop = list.slice().sort(function (a, b) { return b.n - a.n; });
       cloud.innerHTML = pop.map(function (x) {
         var on = picked[x.t] ? 'true' : 'false';
-        return '<button type="button" class="tag" data-t="' + esc(x.t) + '" aria-pressed="' + on + '" style="font-size:' + sizeFor(x.n, 16, 23) + '">#' + esc(x.t) + '</button>';
+        return '<button type="button" class="tag" data-t="' + esc(x.t) + '" aria-pressed="' + on + '" style="font-size:' + sizeFor(list, x.n, 16, 23) + '">#' + esc(x.t) + '</button>';
       }).join('');
-      var extras = Object.keys(picked).filter(function (t) { return !TAGS.some(function (x) { return x.t === t; }); });
-      var keys = TAGS.map(function (x) { return x.t; }).filter(function (t) { return picked[t]; }).concat(extras);
+      var known = {};
+      pop.forEach(function (x) { known[x.t] = 1; });
+      var keys = pop.map(function (x) { return x.t; }).filter(function (t) { return picked[t]; })
+        .concat(Object.keys(picked).filter(function (t) { return !known[t]; }));
       if (!keys.length) { chosenEl.hidden = true; chosenEl.innerHTML = ''; return; }
       chosenEl.hidden = false;
       chosenEl.innerHTML = keys.map(function (t) {
-        return '<button type="button" class="tag" data-t="' + esc(t) + '" aria-label="Remove ' + hash(t) + '">#' + esc(t) + '</button>';
+        return '<button type="button" class="tag" data-t="' + esc(t) + '" aria-label="Remove #' + esc(t) + '">#' + esc(t) + '</button>';
       }).join('');
     }
     function toggle(t) {
@@ -63,16 +79,21 @@
       draw();
     }
     function addFromInput() {
-      var t = normTag(tagIn.value); tagIn.value = '';
+      var t = normTag(input.value); input.value = '';
       if (!t) return;
       picked[t] = 1; draw();
     }
     cloud.addEventListener('click', function (e) { var b = e.target.closest('.tag'); if (b) toggle(b.getAttribute('data-t')); });
     chosenEl.addEventListener('click', function (e) { var b = e.target.closest('.tag'); if (b) toggle(b.getAttribute('data-t')); });
-    tagAdd.addEventListener('click', addFromInput);
-    tagIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addFromInput(); } });
+    add.addEventListener('click', addFromInput);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addFromInput(); } });
     draw();
   }
+
+  renderPublicCloud($('#wish-cloud'), TAGS, 18, 36);
+  renderPublicCloud($('#place-wish-cloud'), PLACES, 16, 24);
+  bindPicker({ cloud: $('#tag-cloud'), chosen: $('#chosen'), input: $('#tag-in'), add: $('#tag-add'), tags: TAGS, picked: ['lakeside', 'moonlight', 'nostalgic'] });
+  bindPicker({ cloud: $('#place-cloud'), chosen: $('#place-chosen'), input: $('#place-in'), add: $('#place-add'), tags: PLACES, picked: ['reading-nook'] });
 
     /* chips toggle (read-only ones stay put) */
   $$('.chips').forEach(function (g) {

@@ -64,7 +64,11 @@ P['wish.html']=page('wish.html','wish','Make a wish','What Mara sees', f'''
 <div class="tag-cloud" id="tag-cloud" role="group" aria-label="Popular tags"></div>
 <div class="chosen" id="chosen" hidden></div>
 <div class="add-own"><label class="hide" for="tag-in">Add your own</label><input type="text" id="tag-in" placeholder="add your own" autocomplete="off" maxlength="40"><button type="button" class="tl" id="tag-add">Add</button></div></div>
-<div class="q"><span class="ql">Where might it live?</span>{chips(['On a wall','As a gift','In a journal','Not sure yet'],on=('On a wall',))}</div>
+<div class="q" id="place-q"><span class="ql">Where might it live?</span>
+<p class="hint" style="margin:0 0 12px">Tap a few, or add your own.</p>
+<div class="tag-cloud" id="place-cloud" role="group" aria-label="Popular places"></div>
+<div class="chosen" id="place-chosen" hidden></div>
+<div class="add-own"><label class="hide" for="place-in">Add your own place</label><input type="text" id="place-in" placeholder="add your own" autocomplete="off" maxlength="40"><button type="button" class="tl" id="place-add">Add</button></div></div>
 <div class="q"><span class="ql">If you'd like a reply</span>
 <div class="two"><input type="text" aria-label="First name" placeholder="First name (optional)" value="Mara"><input type="text" aria-label="Email" placeholder="Email (optional)" value="mara@example.com"></div>
 <p class="hint">Private. Only Aivi sees it.</p></div>
@@ -85,7 +89,9 @@ P['thanks.html']=page('thanks.html','wish','Thank you','What Mara sees', f'''
 P['wishing.html']=page('wishing.html','wish','What people are wishing for','What anyone can see', f'''
 <h1>What people are wishing for</h1>
 <p class="lead">The words people reach for, grown by how often they're used.</p>
-<div class="tag-cloud public" id="wish-cloud" aria-label="Tags, sized by how often they're used"></div>
+<div class="tag-cloud public" id="wish-cloud" aria-label="Mood and subject tags, sized by how often they're used"></div>
+<h2 class="cloud-sub">Where they might live</h2>
+<div class="tag-cloud public small" id="place-wish-cloud" aria-label="Place tags, sized by how often they're used"></div>
 ''','thanks.html','aivi.html',"Now Aivi's side",
 path_note="Walkthrough only: new tags appear here after a few uses, or Aivi's OK.")
 
@@ -96,7 +102,7 @@ P['aivi.html']=page('aivi.html','wish','A new wish','What Aivi sees', f'''
 <div class="brow"><span class="cap">The story</span><p>My grandfather built a small cabin on a lake in Michigan. I want to remember the dusk light from its dock.</p></div>
 <div class="brow"><span class="cap">Inspiration</span><div class="tiles"><span class="tile"><i>dock</i></span><span class="tile b"><i>cabin</i></span><span class="tile c"><i>lake</i></span></div></div>
 <div class="brow"><span class="cap">Tags</span><div class="tag-cloud ro" aria-label="Mara's tags"><span class="tag on">#lakeside</span><span class="tag on">#moonlight</span><span class="tag on">#nostalgic</span></div></div>
-<div class="brow"><span class="cap">Might live</span><p>On a wall</p></div>
+<div class="brow"><span class="cap">Where it might live</span><div class="tag-cloud ro place" aria-label="Mara's place tags"><span class="tag on">#reading-nook</span></div></div>
 </div>
 <div class="answers" id="answers" role="group" aria-label="Your answer">
 <button type="button" class="ans" data-a="plant" aria-pressed="true">Plant it<small>I'm drawn to this. No date promised.</small></button>

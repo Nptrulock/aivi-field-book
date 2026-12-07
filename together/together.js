@@ -5,7 +5,76 @@
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  /* chips toggle (read-only ones stay put) */
+  /* Sample tag use-counts are made up, for the walkthrough only. Nothing is stored. */
+  var TAGS = [
+    { t: 'wildflowers', n: 18 },
+    { t: 'botanical', n: 16 },
+    { t: 'earthy', n: 15 },
+    { t: 'moonlight', n: 14 },
+    { t: 'ballet', n: 13 },
+    { t: 'dancer', n: 12 },
+    { t: 'garden', n: 11 },
+    { t: 'lakeside', n: 10 },
+    { t: 'cozy', n: 9 },
+    { t: 'nostalgic', n: 8 },
+    { t: 'soft-light', n: 7 },
+    { t: "grandma's-kitchen", n: 4 }
+  ];
+  function normTag(s) {
+    s = String(s || '').toLowerCase().trim().replace(/^#+/, '');
+    s = s.replace(/\s+/g, '-').replace(/[^a-z0-9'-]+/g, '');
+    return s.replace(/-+/g, '-').replace(/^-|-$/g, '');
+  }
+  function sizeFor(n, min, max) {
+    var lo = TAGS[TAGS.length - 1].n, hi = TAGS[0].n, t = hi === lo ? 1 : (n - lo) / (hi - lo);
+    return (min + (max - min) * t).toFixed(1) + 'px';
+  }
+  function renderPublicCloud(el) {
+    if (!el) return;
+    var list = TAGS.slice().sort(function (a, b) { return b.n - a.n; });
+    el.innerHTML = list.map(function (x) {
+      return '<span class="tag" style="font-size:' + sizeFor(x.n, 18, 36) + '">#' + esc(x.t) + '</span>';
+    }).join('');
+  }
+  renderPublicCloud($('#wish-cloud'));
+
+  /* wish-screen tag picker */
+  var cloud = $('#tag-cloud'), chosenEl = $('#chosen'), tagIn = $('#tag-in'), tagAdd = $('#tag-add');
+  if (cloud) {
+    var picked = { lakeside: 1, moonlight: 1, nostalgic: 1 };
+    function hash(t) { return '#' + t; }
+    function draw() {
+      var pop = TAGS.slice().sort(function (a, b) { return b.n - a.n; });
+      cloud.innerHTML = pop.map(function (x) {
+        var on = picked[x.t] ? 'true' : 'false';
+        return '<button type="button" class="tag" data-t="' + esc(x.t) + '" aria-pressed="' + on + '" style="font-size:' + sizeFor(x.n, 16, 23) + '">#' + esc(x.t) + '</button>';
+      }).join('');
+      var extras = Object.keys(picked).filter(function (t) { return !TAGS.some(function (x) { return x.t === t; }); });
+      var keys = TAGS.map(function (x) { return x.t; }).filter(function (t) { return picked[t]; }).concat(extras);
+      if (!keys.length) { chosenEl.hidden = true; chosenEl.innerHTML = ''; return; }
+      chosenEl.hidden = false;
+      chosenEl.innerHTML = keys.map(function (t) {
+        return '<button type="button" class="tag" data-t="' + esc(t) + '" aria-label="Remove ' + hash(t) + '">#' + esc(t) + '</button>';
+      }).join('');
+    }
+    function toggle(t) {
+      t = normTag(t); if (!t) return;
+      if (picked[t]) delete picked[t]; else picked[t] = 1;
+      draw();
+    }
+    function addFromInput() {
+      var t = normTag(tagIn.value); tagIn.value = '';
+      if (!t) return;
+      picked[t] = 1; draw();
+    }
+    cloud.addEventListener('click', function (e) { var b = e.target.closest('.tag'); if (b) toggle(b.getAttribute('data-t')); });
+    chosenEl.addEventListener('click', function (e) { var b = e.target.closest('.tag'); if (b) toggle(b.getAttribute('data-t')); });
+    tagAdd.addEventListener('click', addFromInput);
+    tagIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addFromInput(); } });
+    draw();
+  }
+
+    /* chips toggle (read-only ones stay put) */
   $$('.chips').forEach(function (g) {
     g.addEventListener('click', function (e) {
       var b = e.target.closest('.chip'); if (!b || b.classList.contains('ro')) return;

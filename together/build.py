@@ -1,13 +1,15 @@
 # generates the static walkthrough pages (run once; output committed)
 SEED='<svg class="seed" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M8 40 C 18 33, 36 33, 46 40"/><ellipse cx="27" cy="29" rx="4.2" ry="6" transform="rotate(16 27 29)"/></svg>'
 PATHS={
- 'wish':[('wish.html','Wish'),('thanks.html','Thanks'),('aivi.html','Aivi'),('plot.html','Plot'),('finished.html','Finished')],
+ 'wish':[('wish.html','Wish'),('thanks.html','Thanks'),('wishing.html','Wishing'),('aivi.html','Aivi'),('plot.html','Plot'),('finished.html','Finished')],
  'home':[('home.html','Gallery'),('home-offer.html','Offer'),('home-thanks.html','Thanks'),('home-aivi.html','Aivi')],
 }
-def page(fn,path,title,whose,body,back,nxt,nxt_label='Next'):
+def page(fn,path,title,whose,body,back,nxt,nxt_label='Next',path_note=''):
     nav=''
     if path:
         nav='<ul class="path" aria-label="Steps">'+''.join(f'<li><a href="{h}"{" aria-current=page" if h==fn else ""}>{l}</a></li>' for h,l in PATHS[path])+'</ul>'
+        if path_note:
+            nav += '<p class="path-note">'+path_note+'</p>'
     pager='<div class="pager">'+(f'<a class="tl soft" href="{back}">Back</a>' if back else '<span class="end"></span>')+(f'<a class="tl go" href="{nxt}">{nxt_label}</a>' if nxt else '<span class="end"></span>')+'</div>'
     w=f'<p class="whose">{whose}</p>' if whose else ''
     return f'''<!doctype html>
@@ -44,7 +46,7 @@ P={}
 P['index.html']=page('index.html',None,'Together','', f'''
 <h1 style="margin-top:34px">Together</h1>
 <p class="lead">Two quiet ways to work with Aivi, so she never has to carry it all herself.</p>
-<a class="start-card" href="wish.html"><h2>Make a wish</h2><p>Someone asks for something. Aivi answers with one tap. If she plants it, they watch it grow.</p><span class="tl">Start, five screens</span></a>
+<a class="start-card" href="wish.html"><h2>Make a wish</h2><p>Someone asks for something. Aivi answers with one tap. If she plants it, they watch it grow.</p><span class="tl">Start, six screens</span></a>
 <a class="start-card" href="home.html"><h2>Bring a piece home</h2><p>Someone makes a gentle offer on a painting. Aivi answers with one tap.</p><span class="tl">Start, four screens</span></a>
 <p class="small soft" style="margin-top:28px">A walkthrough with made-up people and amounts. Nothing here sends or saves anything.</p>
 ''',None,None)
@@ -57,7 +59,11 @@ P['wish.html']=page('wish.html','wish','Make a wish','What Mara sees', f'''
 <div class="q"><span class="ql">Anything that inspires it?</span>
 <div class="drop" id="drop"><button type="button" class="slot" aria-label="Add a photo">+</button><button type="button" class="slot" aria-label="Add a photo">+</button><button type="button" class="slot" aria-label="Add a photo">+</button></div>
 <p class="hint">A few photos help. Tap to add.</p></div>
-<div class="q"><span class="ql">Colors or mood</span>{chips(['Soft','Golden','Moonlit','Quiet','Warm','Wild'],on=('Moonlit','Quiet'))}</div>
+<div class="q" id="tag-q"><span class="ql">Tags</span>
+<p class="hint" style="margin:0 0 12px">Tap a few that feel right, or add your own.</p>
+<div class="tag-cloud" id="tag-cloud" role="group" aria-label="Popular tags"></div>
+<div class="chosen" id="chosen" hidden></div>
+<div class="add-own"><label class="hide" for="tag-in">Add your own</label><input type="text" id="tag-in" placeholder="add your own" autocomplete="off" maxlength="40"><button type="button" class="tl" id="tag-add">Add</button></div></div>
 <div class="q"><span class="ql">Where might it live?</span>{chips(['On a wall','As a gift','In a journal','Not sure yet'],on=('On a wall',))}</div>
 <div class="q"><span class="ql">If you'd like a reply</span>
 <div class="two"><input type="text" aria-label="First name" placeholder="First name (optional)" value="Mara"><input type="text" aria-label="Email" placeholder="Email (optional)" value="mara@example.com"></div>
@@ -74,7 +80,14 @@ P['thanks.html']=page('thanks.html','wish','Thank you','What Mara sees', f'''
 <p>If it moves her, she'll plant it, and you'll get a private page to watch it grow. There's no date.</p>
 <p>Either way, you'll hear back kindly.</p>
 </div>
-''','wish.html','aivi.html',"Now Aivi's side")
+''','wish.html','wishing.html','What people are wishing for')
+
+P['wishing.html']=page('wishing.html','wish','What people are wishing for','What anyone can see', f'''
+<h1>What people are wishing for</h1>
+<p class="lead">The words people reach for, grown by how often they're used.</p>
+<div class="tag-cloud public" id="wish-cloud" aria-label="Tags, sized by how often they're used"></div>
+''','thanks.html','aivi.html',"Now Aivi's side",
+path_note="Walkthrough only: new tags appear here after a few uses, or Aivi's OK.")
 
 P['aivi.html']=page('aivi.html','wish','A new wish','What Aivi sees', f'''
 <div class="card">
@@ -82,7 +95,7 @@ P['aivi.html']=page('aivi.html','wish','A new wish','What Aivi sees', f'''
 <h3>A lake cabin at dusk</h3><p class="by">from Mara</p>
 <div class="brow"><span class="cap">The story</span><p>My grandfather built a small cabin on a lake in Michigan. I want to remember the dusk light from its dock.</p></div>
 <div class="brow"><span class="cap">Inspiration</span><div class="tiles"><span class="tile"><i>dock</i></span><span class="tile b"><i>cabin</i></span><span class="tile c"><i>lake</i></span></div></div>
-<div class="brow"><span class="cap">Mood</span>{chips(['Moonlit','Quiet'],on=('Moonlit','Quiet'),ro=True)}<p></p></div>
+<div class="brow"><span class="cap">Tags</span><div class="tag-cloud ro" aria-label="Mara's tags"><span class="tag on">#lakeside</span><span class="tag on">#moonlight</span><span class="tag on">#nostalgic</span></div></div>
 <div class="brow"><span class="cap">Might live</span><p>On a wall</p></div>
 </div>
 <div class="answers" id="answers" role="group" aria-label="Your answer">
@@ -99,7 +112,7 @@ P['aivi.html']=page('aivi.html','wish','A new wish','What Aivi sees', f'''
 <div class="note" id="note"></div>
 <button type="button" class="btn" id="send">Send this note</button>
 <p class="sent" id="sent" role="status" aria-live="polite"></p>
-''','thanks.html','plot.html','Next: the shared plot')
+''','wishing.html','plot.html','Next: the shared plot')
 
 STAGE='''<div class="stage" aria-label="Growth stage">
 <div class="{a}"><svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M5 28 C 12 23, 26 23, 33 28"/><ellipse cx="19" cy="20" rx="3.4" ry="4.8" transform="rotate(16 19 20)"/></svg><b>Seed</b></div>

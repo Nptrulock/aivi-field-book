@@ -16,7 +16,7 @@
   <a class="tl soft" href="index.html" style="font-size:12px;border:0">Together</a>
 </header>
 <main class="wrap" id="main">
-<ul class="path" aria-label="Steps"><li><a href="wish.html" aria-current=page>Wish</a></li><li><a href="thanks.html">Thanks</a></li><li><a href="aivi.html">Aivi</a></li><li><a href="plot.html">Plot</a></li><li><a href="finished.html">Finished</a></li></ul>
+<ul class="path" aria-label="Steps"><li><a href="wish.html" aria-current=page>Wish</a></li><li><a href="thanks.html">Thanks</a></li><li><a href="wishing.html">Wishing</a></li><li><a href="aivi.html">Aivi</a></li><li><a href="plot.html">Plot</a></li><li><a href="finished.html">Finished</a></li></ul>
 <p class="whose">What Mara sees</p>
 
 <h1>Make a wish</h1>
@@ -26,7 +26,11 @@
 <div class="q"><span class="ql">Anything that inspires it?</span>
 <div class="drop" id="drop"><button type="button" class="slot" aria-label="Add a photo">+</button><button type="button" class="slot" aria-label="Add a photo">+</button><button type="button" class="slot" aria-label="Add a photo">+</button></div>
 <p class="hint">A few photos help. Tap to add.</p></div>
-<div class="q"><span class="ql">Colors or mood</span><div class="chips"><button type="button" class="chip" aria-pressed="false">Soft</button><button type="button" class="chip" aria-pressed="false">Golden</button><button type="button" class="chip" aria-pressed="true">Moonlit</button><button type="button" class="chip" aria-pressed="true">Quiet</button><button type="button" class="chip" aria-pressed="false">Warm</button><button type="button" class="chip" aria-pressed="false">Wild</button></div></div>
+<div class="q" id="tag-q"><span class="ql">Tags</span>
+<p class="hint" style="margin:0 0 12px">Tap a few that feel right, or add your own.</p>
+<div class="tag-cloud" id="tag-cloud" role="group" aria-label="Popular tags"></div>
+<div class="chosen" id="chosen" hidden></div>
+<div class="add-own"><label class="hide" for="tag-in">Add your own</label><input type="text" id="tag-in" placeholder="add your own" autocomplete="off" maxlength="40"><button type="button" class="tl" id="tag-add">Add</button></div></div>
 <div class="q"><span class="ql">Where might it live?</span><div class="chips"><button type="button" class="chip" aria-pressed="true">On a wall</button><button type="button" class="chip" aria-pressed="false">As a gift</button><button type="button" class="chip" aria-pressed="false">In a journal</button><button type="button" class="chip" aria-pressed="false">Not sure yet</button></div></div>
 <div class="q"><span class="ql">If you'd like a reply</span>
 <div class="two"><input type="text" aria-label="First name" placeholder="First name (optional)" value="Mara"><input type="text" aria-label="Email" placeholder="Email (optional)" value="mara@example.com"></div>

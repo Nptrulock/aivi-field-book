@@ -131,3 +131,20 @@ p{margin:0 0 1em}
   .wrap,.top{max-width:640px}
   .gal{grid-template-columns:repeat(3,1fr)}
 }
+
+/* hashtag tags */
+.path-note{font-size:13px;font-style:italic;color:var(--soft);margin:6px 0 0;line-height:1.35;max-width:42ch}
+.tag-cloud{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 4px}
+.tag-cloud.public{gap:10px 16px;margin:8px 0 12px;align-items:baseline}
+.tag{font:inherit;background:none;border:0;padding:2px 0;color:var(--ink);cursor:pointer;line-height:1.2;letter-spacing:.01em;border-radius:0;box-shadow:none}
+.tag:hover{color:var(--ink)}
+.tag[aria-pressed=true],.tag.on{color:var(--ink)}
+/* selected popular tags get a quiet underline, not a heavy pill */
+.tag-cloud:not(.ro) .tag[aria-pressed=true],.tag-cloud.ro .tag.on{border-bottom:1px solid var(--ink);padding-bottom:1px}
+.chosen{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chosen .tag{border:1px solid var(--ink);padding:6px 11px 5px;font-size:18px}
+.chosen .tag:hover{background:var(--ink);color:var(--ground)}
+.add-own{display:flex;align-items:baseline;gap:14px;margin:16px 0 0}
+.add-own input{flex:1;font:inherit;font-size:20px;font-style:italic;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.35em 0}
+.add-own input:focus{outline:0;border-color:var(--ink);font-style:normal}
+.add-own input::placeholder{color:var(--soft);opacity:.8}

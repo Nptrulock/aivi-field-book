@@ -9,20 +9,23 @@
   /* Titles and mediums are drafted from her posts. Notes marked "ph" are placeholders for Aivi to write.
      Notes marked "real" are her own captions. Plates 13 to 15 are new in v2. */
   var PIECES = [
-    { slug: 'owl', title: 'Barn owl', medium: 'Watercolor', ig: REEL('DfaqKz6Bltf'),
+    { slug: 'books-hydrangea', title: 'Hydrangea on two books', medium: 'Watercolor', mediumTbc: true, ig: null, source: 'photo',
+      ph: 'A red book stacked on a green book, with a pink and cream hydrangea and one leaf on top, set on a blue-grey draped cloth.',
+      alt: 'Watercolor still life of a pink and cream hydrangea with one leaf, resting on a red book stacked on a green book, on a blue-grey draped cloth.' },
+    { slug: 'owl', source: 'reel', title: 'Barn owl', medium: 'Watercolor', ig: REEL('DfaqKz6Bltf'),
       ph: 'Soft green bokeh behind a barn owl, with pale circles of light drifting through the leaves.',
       alt: 'Watercolor of a barn owl with speckled chestnut wings against a green bokeh of leaves.' },
-    { slug: 'cottage', title: 'White cottage at dusk', medium: 'Watercolor', ig: REEL('DfWLpfAh8lo'),
+    { slug: 'cottage', source: 'reel', title: 'White cottage at dusk', medium: 'Watercolor', ig: REEL('DfWLpfAh8lo'),
       ph: 'A white cottage behind wildflowers, a thin crescent moon, and a sky going from blue to pink.',
       alt: 'Watercolor of a white cottage behind wildflowers at dusk with a crescent moon.' },
-    { slug: 'pagoda', title: 'Pagoda with birds', medium: 'Watercolor', ig: REEL('DbWD6UoBMNd'),
+    { slug: 'pagoda', source: 'reel', title: 'Pagoda with birds', medium: 'Watercolor', ig: REEL('DbWD6UoBMNd'),
       ph: 'A blue-and-red pagoda, with a few small birds scattered into the sky.',
       alt: 'Watercolor of a blue and red pagoda with small dark birds flying above.' },
     { slug: 'portrait-boy', title: 'Portrait practice', medium: 'Watercolor', ig: null,
       real: 'Portrait practice. I always procrastinate working on painting portraits because quite frankly, they scare me. But every time I paint one I really enjoy the process.',
       realTag: 'her caption from a portrait post, to confirm which portrait',
       alt: 'Watercolor portrait of a young man looking to the side, with a white halo against blue.' },
-    { slug: 'lemons', title: 'Lemons', medium: 'Watercolor', ig: REEL('Da0lOfqBWy9'),
+    { slug: 'lemons', source: 'reel', title: 'Lemons', medium: 'Watercolor', ig: REEL('Da0lOfqBWy9'),
       ph: 'Two lemons, one cut open, with deep green leaves on white paper.',
       alt: 'Watercolor of whole and halved lemons with dark green leaves.' },
     { slug: 'portrait-vintage', title: 'Vintage portrait', medium: 'Watercolor', ig: null,
@@ -31,10 +34,10 @@
     { slug: 'can-flowers', title: 'Crushed can, orange flowers', medium: 'Gouache', ig: null,
       ph: 'A crushed red can holding bright orange flowers, with cool blue shadows.',
       alt: 'Gouache painting of a crushed red can holding orange flowers.' },
-    { slug: 'frog', title: 'Frog under a flower', medium: 'Watercolor', ig: REEL('DaYw5hwhE_c'),
+    { slug: 'frog', source: 'reel', title: 'Frog under a flower', medium: 'Watercolor', ig: REEL('DaYw5hwhE_c'),
       ph: 'A small frog holding a flower stem like an umbrella, in blue rain.',
       alt: 'Watercolor of a green frog clinging to a flower stem in blue rain.' },
-    { slug: 'road', title: 'Country road at sunset', medium: 'Watercolor', ig: REEL('DagRJwhhyyH'),
+    { slug: 'road', source: 'reel', title: 'Country road at sunset', medium: 'Watercolor', ig: REEL('DagRJwhhyyH'),
       ph: 'A quiet road in low golden light, with a red burst of sun through the trees.',
       alt: 'Watercolor of a country road in golden sunset light with a red sun flare.' },
     { slug: 'cat', title: 'Cat sketch', medium: 'Oil pastel and pencil', ig: null,
@@ -121,15 +124,27 @@
       ? '<blockquote class="piece-note real" style="margin-left:0;margin-right:0"><p style="margin:0">' + esc(p.real) + '</p><span class="tag">' + esc(p.realTag) + '</span></blockquote>'
       : '<p class="piece-note ph">' + esc(p.ph) + '<span class="tag">placeholder note, Aivi to write</span></p>';
     var medium = p.medium ? esc(p.medium) : '<span class="tbc">medium to confirm</span>';
+    if (p.mediumTbc) medium = esc(p.medium) + ' <span class="tbc">to confirm</span>';
     var link = p.ig
       ? '<a class="ig-link" href="' + p.ig + '" target="_blank" rel="noopener">Watch the process reel \u2197</a><span class="ig-sub">opens her Instagram</span>'
       : '<a class="ig-link" href="' + IG + '" target="_blank" rel="noopener">Find it on her Instagram \u2197</a><span class="ig-sub">exact post link still to add</span>';
-    var foot = p.still
-      ? 'Still taken from a process reel on her Instagram. Low resolution; the original and a title are to come from Aivi.'
-      : 'Low-resolution crop from her Instagram grid, to be replaced by the original. Title and medium are drafted from her posts.';
+    var foot, capNote;
+    if (p.source === 'photo') {
+      foot = 'Photograph of the finished painting, provided for this preview. Title is drafted; medium is watercolor, to confirm.';
+      capNote = p.mediumTbc ? ' (medium to confirm)' : '';
+    } else if (p.source === 'reel') {
+      foot = 'A frame from near the end of her public process reel, where the finished painting is in focus. Title and medium are drafted from her posts.';
+      capNote = '';
+    } else if (p.still) {
+      foot = 'Still taken from a process reel on her Instagram. Low resolution; the original and a title are to come from Aivi.';
+      capNote = ' (low-resolution placeholder)';
+    } else {
+      foot = 'Low-resolution crop from her Instagram grid, to be replaced by the original. Title and medium are drafted from her posts.';
+      capNote = ' (low-resolution placeholder)';
+    }
     wrap.innerHTML =
       '<figure class="plate"><div class="mat"><img src="img/' + p.slug + '.jpg" alt="' + esc(p.alt) + '" decoding="async"></div>' +
-      '<figcaption><span class="no">Plate ' + pad2(n) + '</span> ' + esc(p.title) + ', ' + (p.medium ? esc(p.medium.toLowerCase()) : 'medium to confirm') + ' <em>(low-resolution placeholder)</em></figcaption></figure>' +
+      '<figcaption><span class="no">Plate ' + pad2(n) + '</span> ' + esc(p.title) + ', ' + (p.medium ? esc(p.medium.toLowerCase()) : 'medium to confirm') + (capNote ? '<em>' + capNote + '</em>' : '') + '</figcaption></figure>' +
       '<div class="piece-text"><p class="label">Plate ' + pad2(n) + ' of ' + PIECES.length + '</p>' +
       '<h2 id="piece-title" class="piece-title" tabindex="-1">' + esc(p.title) + '</h2><p class="piece-medium">' + medium + '</p>' +
       pencil(i, 'piece-pencil') + note + link +

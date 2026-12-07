@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f3ed">
+<title>A new wish · Aivi</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="../fonts/cormorant.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="together.css">
+</head>
+<body>
+<header class="top">
+  <a class="name" href="index.html">Aivi</a>
+  <a class="tl soft" href="index.html" style="font-size:12px;border:0">Together</a>
+</header>
+<main class="wrap" id="main">
+<ul class="path" aria-label="Steps"><li><a href="wish.html">Wish</a></li><li><a href="thanks.html">Thanks</a></li><li><a href="aivi.html" aria-current=page>Aivi</a></li><li><a href="plot.html">Plot</a></li><li><a href="finished.html">Finished</a></li></ul>
+<p class="whose">What Aivi sees</p>
+
+<div class="card">
+<span class="cap">A new wish</span>
+<h3>A lake cabin at dusk</h3><p class="by">from Mara</p>
+<div class="brow"><span class="cap">The story</span><p>My grandfather built a small cabin on a lake in Michigan. I want to remember the dusk light from its dock.</p></div>
+<div class="brow"><span class="cap">Inspiration</span><div class="tiles"><span class="tile"><i>dock</i></span><span class="tile b"><i>cabin</i></span><span class="tile c"><i>lake</i></span></div></div>
+<div class="brow"><span class="cap">Mood</span><div class="chips"><button type="button" class="chip ro" aria-pressed="true">Moonlit</button><button type="button" class="chip ro" aria-pressed="true">Quiet</button></div><p></p></div>
+<div class="brow"><span class="cap">Might live</span><p>On a wall</p></div>
+</div>
+<div class="answers" id="answers" role="group" aria-label="Your answer">
+<button type="button" class="ans" data-a="plant" aria-pressed="true">Plant it<small>I'm drawn to this. No date promised.</small></button>
+<button type="button" class="ans" data-a="more" aria-pressed="false">Tell me more<small>Pick one quick question.</small></button>
+<button type="button" class="ans" data-a="no" aria-pressed="false">Not this one<small>Send a kind thank-you.</small></button>
+</div>
+<div id="qpick" class="hide"><span class="cap">Which question?</span><div class="qlist" id="qlist">
+<button type="button" class="chip" aria-pressed="true">What time of day do you remember most?</button>
+<button type="button" class="chip" aria-pressed="false">What's the one detail I shouldn't leave out?</button>
+<button type="button" class="chip" aria-pressed="false">Is there a color that feels like it?</button>
+<button type="button" class="chip" aria-pressed="false">Who will it hang for?</button></div></div>
+<span class="cap">Mara will receive</span>
+<div class="note" id="note"></div>
+<button type="button" class="btn" id="send">Send this note</button>
+<p class="sent" id="sent" role="status" aria-live="polite"></p>
+
+<div class="pager"><a class="tl soft" href="thanks.html">Back</a><a class="tl go" href="plot.html">Next: the shared plot</a></div>
+</main>
+<script src="together.js"></script>
+</body>
+</html>
